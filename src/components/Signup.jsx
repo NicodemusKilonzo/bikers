@@ -68,9 +68,9 @@ const checkPasswordStrength =(password) => {
        <h2 className="text-success"> {success}</h2>
        <h2 className="text-danger"> {error} </h2>
         <form action="" onSubmit={handlesubmit}>
-          <input type="text" placeholder=' 👤  Enter username' className='form-control'  onChange={(e)=>setUsername (e.target.value)}/> <br />
-          <input type="email" placeholder=' 📧  Enter Email' className='form-control'  onChange={(e) =>setEmail(e.target.value)}/><br />
-          <input type="password" placeholder=' 🔑  Enter password' className='form-control'  
+          <input type="text" placeholder=' 👤  Enter username' className='form-control'required  onChange={(e)=>setUsername (e.target.value)}/> <br />
+          <input type="email" placeholder=' 📧  Enter Email' className='form-control' required  onChange={(e) =>setEmail(e.target.value)}/><br />
+          <input type="password" placeholder=' 🔑  Enter password' className='form-control' required  
           
           onChange={(e) =>{
             setPassword (e.target.value)
@@ -101,7 +101,7 @@ const checkPasswordStrength =(password) => {
 
 
 
-          <input type="phone" placeholder=' 📱  Enter phone' className='form-control'onChange={(e) =>setPhone (e.target.value)} /><br />
+          <input type="phone" placeholder=' 📱  Enter phone' className='form-control' required onChange={(e) =>setPhone (e.target.value)} /><br />
           <button  type= 'submit'className='btn btn-info w-100'>Signup</button><br />
           <p className='text-info'>Already have an acount?  <Link to="/signin" className='text-info' > Signin</Link> </p>
         </form>

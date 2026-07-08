@@ -1,6 +1,157 @@
 .App {
   text-align: center;
 }
+
+/* Cart page specific styles to improve readability */
+.cart-page {
+  color: #fff;
+  background-color: #000;
+  /* solid black background */
+  padding: 18px;
+  border-radius: 8px;
+  min-height: 60vh;
+}
+
+.cart-page .list-group-item {
+  background-color: rgba(255, 255, 255, 0.03);
+  /* subtle contrast on black */
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 10px;
+}
+
+/* Force most text inside the cart page to white for readability on the dark background
+   This overrides Bootstrap utility classes like .text-muted/.text-info/.text-warning
+   but keeps button backgrounds intact; use !important to ensure overrides where needed. */
+.cart-page,
+.cart-page h2,
+.cart-page h4,
+.cart-page h5,
+.cart-page p,
+.cart-page .list-group-item,
+.cart-page .cart-item-main,
+.cart-page .text-muted,
+.cart-page .text-info,
+.cart-page .text-warning {
+  color: #ffffff !important;
+}
+
+.cart-page .list-group-item h5 {
+  margin-bottom: 6px;
+}
+
+.cart-page img {
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Cool glassmorphism cart card */
+.cart-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+
+.cart-card-left {
+  flex: 0 0 220px;
+  /* allow the image to overflow its parent so it can be visually lifted above other content */
+  overflow: visible;
+}
+
+.cart-card-left .cart-thumb {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 10px;
+  position: relative;
+  z-index: 30;
+  /* sit on top of most page elements */
+  transform: translateY(-12px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+
+.cart-card-right {
+  flex: 1 1 auto;
+}
+
+.cart-title {
+  margin: 0 0 6px 0;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cart-desc {
+  margin: 0 0 8px 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.price-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #ffb347, #ffcc33);
+  color: #000;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.total-price {
+  font-weight: 700;
+  color: #fff;
+}
+
+.remove-btn {
+  opacity: 0.95;
+}
+
+.list-group-item.cart-item:hover .cart-card {
+  transform: translateY(-4px);
+  transition: transform 180ms ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Footer controls */
+.cart-page .btn-primary {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  border: none;
+  box-shadow: 0 8px 20px rgba(37, 117, 252, 0.16);
+}
+
+.cart-summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .cart-card {
+    flex-direction: column;
+  }
+
+  .cart-card-left {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .cart-card-left .cart-thumb {
+    width: 100%;
+    height: auto;
+    transform: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@media (max-width: 768px) {
+  .cart-page img {
+    width: 120px !important;
+    height: 88px !important;
+  }
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Montez&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montez&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
@@ -10,10 +161,12 @@
   font-weight: 400;
   font-style: normal;
 }
-.header{
+
+.header {
   display: flex;
   align-items: center;
 }
+
 .tinos-bold {
   font-family: "Tinos", serif;
   font-weight: 700;
@@ -38,6 +191,7 @@
   font-weight: 400;
   font-style: normal;
 }
+
 .montez-regular {
   font-family: "Montez", cursive;
   font-weight: 400;
@@ -60,14 +214,15 @@
 }
 
 .App-header {
-  background-color: #282c34;
+  background-color: transparent;
+  /* removed colored background so navbar area is clean */
   min-height: 10vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font-size: calc(10px + 2vmin);
-  color: white;
+  color: inherit;
 }
 
 .App-link {
@@ -78,19 +233,158 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
 }
+
 .chatbot-button {
   position: fixed;
   bottom: 20px;
   right: 20px;
 }
+
 .chatbot-container {
   position: fixed;
   bottom: 20px;
   right: 20px;
   width: 320px;
   z-index: 1000;
+}
+
+/* Navbar cart styling to make the cart icon more visible */
+.navbar-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  margin-left: 6px;
+}
+
+.navbar-cart .cart-emoji {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.navbar-cart .badge {
+  transform: translate(8px, -10px);
+  font-weight: 700;
+}
+
+/* Larger cart thumbnails */
+.cart-thumb {
+  width: 220px !important;
+  height: 160px !important;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (max-width: 576px) {
+  .navbar-cart {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-cart .cart-emoji {
+    font-size: 1.05rem;
+  }
+}
+
+/* Larger cart thumbnails */
+.cart-thumb {
+  width: 220px !important;
+  height: 160px !important;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (max-width: 992px) {
+  .cart-thumb {
+    width: 160px !important;
+    height: 120px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .cart-thumb {
+    width: 120px !important;
+    height: 88px !important;
+  }
+}
+
+/* Makepayment large image */
+.makepayment-image {
+  display: block;
+  max-width: 100%;
+  width: 720px;
+  height: auto;
+  object-fit: contain;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 8px;
+}
+
+@media (max-width: 992px) {
+  .makepayment-image {
+    width: 520px;
+  }
+}
+
+@media (max-width: 576px) {
+  .makepayment-image {
+    width: 100%;
+  }
+}
+
+/* Cart item stacked layout: image on top, content below */
+.cart-item {
+  padding: 16px;
+}
+
+.cart-item .cart-thumb {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.cart-item .cart-item-main {
+  max-width: 70%;
+}
+
+@media (max-width: 768px) {
+  .cart-item .cart-item-main {
+    max-width: 100%;
+  }
+}
+
+/* Product card leveling */
+.product-card-img {
+  height: 260px;
+  object-fit: cover;
+}
+
+.card-body.tall {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Makepayment image prominence: lift it above the card content */
+.makepayment-image {
+  position: relative;
+  z-index: 9999;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+  transform: translateY(-18px);
+}
+
+@media (max-width: 576px) {
+  .makepayment-image {
+    transform: translateY(-8px);
+  }
 }
